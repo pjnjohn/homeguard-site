@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hướng dẫn cài HomeGuard</title>
+  <meta name="description" content="Cài HomeGuard trong khoảng 10 phút: cài trên Windows, thêm camera, khoanh vùng, nối Telegram hoặc Zalo.">
+  <meta property="og:title" content="Hướng dẫn cài HomeGuard">
+  <meta property="og:description" content="Cài HomeGuard trong khoảng 10 phút: cài trên Windows, thêm camera, khoanh vùng, nối Telegram hoặc Zalo.">
+  <meta property="og:image" content="assets/img/video-thumb.jpg">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0f1e3d">
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Bỏ qua menu</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><img src="assets/img/logo.png" alt="" width="34" height="34">HomeGuard</a>
+      <button class="nav-toggle" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Mở menu">☰</button>
+      <nav class="nav-links" id="nav-links" aria-label="Menu chính">
+        <a href="index.html">Trang chủ</a>
+        <a href="index.html#tinh-nang">Tính năng</a>
+        <a href="bang-gia.html">Bảng giá</a>
+        <a href="huong-dan.html" aria-current="page">Hướng dẫn cài</a>
+        <a href="lien-he.html">Liên hệ</a>
+        <a class="btn btn-primary" href="https://github.com/pjnjohn/homeguard-releases/releases/latest" target="_blank" rel="noopener">Tải bản cài</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <h1>Hướng dẫn cài HomeGuard</h1>
+        <p>Khoảng 10 phút. Bạn chỉ cần máy tính Windows trong nhà và điện thoại cùng mạng Wi-Fi.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap article">
+        <div class="video" data-video>
+          <img src="assets/img/video-thumb.jpg" alt="Điện thoại nhận tin báo HomeGuard: có người trong vùng Cổng, kèm ảnh" width="1280" height="720">
+          <button class="play-btn" type="button" aria-label="Xem video hướng dẫn"><span class="play"></span></button>
+        </div>
+
+        <nav class="toc" aria-label="Mục lục" style="margin-top:28px">
+          <strong>Các bước</strong>
+          <ol>
+            <li><a href="#chuan-bi">Chuẩn bị</a></li>
+            <li><a href="#cai-dat">Cài HomeGuard</a></li>
+            <li><a href="#dien-thoai">Mở trên điện thoại</a></li>
+            <li><a href="#camera">Thêm camera</a></li>
+            <li><a href="#vung">Khoanh vùng và chọn giờ</a></li>
+            <li><a href="#thong-bao">Nối Telegram hoặc Zalo</a></li>
+            <li><a href="#tu-xa">Xem từ xa, mở như app</a></li>
+          </ol>
+        </nav>
+
+        <h2 id="chuan-bi">1. Chuẩn bị</h2>
+        <ul>
+          <li>Máy tính <strong>Windows 10 hoặc 11, 64-bit</strong>, luôn bật, cùng mạng với camera. Máy bàn, laptop cũ
+            hoặc máy tính mini đều được.</li>
+          <li>Camera xem được qua <strong>RTSP</strong> và mật khẩu (hoặc mã xác minh) của camera.</li>
+          <li>Điện thoại có Telegram hoặc Zalo để nhận cảnh báo.</li>
+        </ul>
+
+        <h2 id="cai-dat">2. Cài HomeGuard</h2>
+        <ol>
+          <li>Tải <strong>HomeGuard-Setup</strong> bản mới nhất: <a href="https://github.com/pjnjohn/homeguard-releases/releases/latest" target="_blank" rel="noopener">trang tải về</a>.</li>
+          <li>Chạy file trên máy sẽ chạy HomeGuard. Nếu Windows hiện <em>"Windows protected your PC"</em>, bấm
+            <strong>More info</strong> → <strong>Run anyway</strong>.</li>
+          <li>Cổng web để mặc định <strong>80</strong>. Trang <strong>Key bản quyền</strong> bỏ trống cũng được: bạn có 30
+            ngày dùng thử, nhập key sau.</li>
+          <li>Cuối bộ cài, để tick <strong>"Mở HomeGuard ngay"</strong>. Trang <strong>Chào mừng</strong> mở ra: đặt mật
+            khẩu cho HomeGuard.</li>
+        </ol>
+        <div class="callout info">HomeGuard chạy nền như dịch vụ Windows: tự chạy khi bật máy, không cần đăng nhập Windows.</div>
+
+        <h2 id="dien-thoai">3. Mở trên điện thoại</h2>
+        <p>Trên điện thoại (cùng Wi-Fi), <strong>quét mã QR</strong> ở trang Chào mừng, hoặc gõ
+          <code>http://homeguard.local</code>. Một số điện thoại Android không mở được tên <code>.local</code>: dùng địa
+          chỉ IP hiện trên trang Chào mừng.</p>
+        <figure>
+          <img class="shot" src="assets/img/overview.png" alt="Trang Tổng quan của HomeGuard với thẻ Bắt đầu" loading="lazy" width="1440" height="900">
+          <figcaption>Thẻ "Bắt đầu" trên trang Tổng quan dẫn bạn qua từng bước.</figcaption>
+        </figure>
+
+        <h2 id="camera">4. Thêm camera</h2>
+        <ol>
+          <li>Vào <strong>Camera → Thêm camera</strong>, bấm <strong>Quét mạng</strong>.</li>
+          <li>Chọn camera tìm được, nhập mật khẩu hoặc mã xác minh của camera.</li>
+          <li>Hình camera hiện ra là xong. Lặp lại cho các camera khác.</li>
+        </ol>
+
+        <h2 id="vung">5. Khoanh vùng và chọn giờ</h2>
+        <ol>
+          <li>Vào <strong>Vùng</strong>, chọn camera, chạm vài điểm quanh chỗ cần canh (ví dụ cổng), bấm
+            <strong>Khép vùng</strong> và đặt tên.</li>
+          <li>Trong thẻ của vùng, mục <strong>Lịch bật cảnh báo</strong>: bấm <strong>Thêm khung giờ</strong>, ví dụ thứ
+            Hai đến thứ Sáu 22:00–06:00; cuối tuần bấm <strong>Cả ngày</strong>. Bấm <strong>Lưu</strong>.</li>
+        </ol>
+        <figure>
+          <img class="shot" src="assets/img/zones.png" alt="Vẽ vùng Cổng trên hình camera" loading="lazy" width="1440" height="900">
+          <figcaption>Người đi ngoài đường, bên ngoài vùng, không làm phiền bạn.</figcaption>
+        </figure>
+
+        <h2 id="thong-bao">6. Nối Telegram hoặc Zalo</h2>
+        <p>Vào <strong>Thông báo</strong>. Trang có hướng dẫn từng bước cho cả hai cách:</p>
+        <ul>
+          <li><strong>Telegram</strong>: tạo bot với @BotFather, dán token, bấm <strong>Kiểm tra</strong>, nhắn bot một
+            tin rồi bấm <strong>Lấy chat ID</strong>. Telegram có thêm nút "Báo nhầm" và lệnh bật/tắt báo động.</li>
+          <li><strong>Zalo</strong>: trong Zalo tìm <strong>Zalo Bot Manager</strong>, bấm <strong>Tạo bot</strong>, dán
+            token vào HomeGuard, nhắn bot một tin rồi bấm <strong>Lấy chat ID</strong>.</li>
+        </ul>
+        <p>Bấm <strong>Gửi thử</strong>, thấy tin trên điện thoại thì bấm <strong>Lưu</strong>. Muốn cả nhà cùng nhận:
+          thêm bot Telegram vào nhóm gia đình, hoặc thêm một kênh Zalo cho mỗi người.</p>
+        <figure>
+          <img class="shot" src="assets/img/notify.png" alt="Trang Thông báo với hướng dẫn thiết lập Telegram" loading="lazy" width="1440" height="900">
+        </figure>
+
+        <h2 id="tu-xa">7. Xem từ xa, mở như app</h2>
+        <ul>
+          <li>Ở ngoài nhà: bật <strong>Xem từ xa</strong> trong Cài đặt (dùng Tailscale, kết nối riêng được mã hoá, không
+            cần mở cổng modem).</li>
+          <li>Lần đầu mở trên điện thoại, HomeGuard tự hướng dẫn thêm biểu tượng ra màn hình chính. Từ đó một chạm là mở.</li>
+        </ul>
+
+        <div class="callout">Cần giúp? Nhắn Zalo <a href="https://zalo.me/0344619933" target="_blank" rel="noopener">0344 619 933</a>, chúng
+          tôi hướng dẫn từng bước.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <a class="brand" href="index.html"><img src="assets/img/logo.png" alt="" width="34" height="34">HomeGuard</a>
+          <p style="margin-top:12px">Phần mềm biến camera sẵn có thành camera báo động thông minh. Hình ảnh xử lý ngay
+            trên máy tính trong nhà bạn.</p>
+        </div>
+        <div>
+          <h3>Sản phẩm</h3>
+          <ul>
+            <li><a href="index.html#tinh-nang">Tính năng</a></li>
+            <li><a href="bang-gia.html">Bảng giá</a></li>
+            <li><a href="huong-dan.html">Hướng dẫn cài</a></li>
+            <li><a href="https://github.com/pjnjohn/homeguard-releases/releases/latest" target="_blank" rel="noopener">Tải bản cài mới nhất</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Hỗ trợ</h3>
+          <ul>
+            <li><a href="https://zalo.me/0344619933" target="_blank" rel="noopener">Zalo 0344 619 933</a></li>
+            <li><a href="lien-he.html">Liên hệ</a></li>
+            <li><a href="bao-mat.html">Chính sách bảo mật</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="foot-note">© <span data-year>2026</span> HomeGuard. Tính năng hỗ trợ cảnh báo, không thay thế việc trông
+        nom trực tiếp hay các biện pháp an ninh khác.</p>
+    </div>
+  </footer>
+  <a class="zalo-float" href="https://zalo.me/0344619933" target="_blank" rel="noopener">💬 Zalo</a>
+</body>
+</html>

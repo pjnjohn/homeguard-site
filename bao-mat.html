@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chính sách bảo mật HomeGuard</title>
+  <meta name="description" content="Hình ảnh camera được xử lý ngay trên máy tính trong nhà bạn. Những gì HomeGuard gửi ra ngoài và vì sao.">
+  <meta property="og:title" content="Chính sách bảo mật HomeGuard">
+  <meta property="og:description" content="Hình ảnh camera được xử lý ngay trên máy tính trong nhà bạn. Những gì HomeGuard gửi ra ngoài và vì sao.">
+  <meta property="og:image" content="assets/img/video-thumb.jpg">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0f1e3d">
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Bỏ qua menu</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><img src="assets/img/logo.png" alt="" width="34" height="34">HomeGuard</a>
+      <button class="nav-toggle" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Mở menu">☰</button>
+      <nav class="nav-links" id="nav-links" aria-label="Menu chính">
+        <a href="index.html">Trang chủ</a>
+        <a href="index.html#tinh-nang">Tính năng</a>
+        <a href="bang-gia.html">Bảng giá</a>
+        <a href="huong-dan.html">Hướng dẫn cài</a>
+        <a href="lien-he.html">Liên hệ</a>
+        <a class="btn btn-primary" href="https://github.com/pjnjohn/homeguard-releases/releases/latest" target="_blank" rel="noopener">Tải bản cài</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <h1>Chính sách bảo mật</h1>
+        <p>HomeGuard được làm để hình ảnh nhà bạn ở lại trong nhà bạn.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap article">
+        <h2>Hình ảnh camera</h2>
+        <p>HomeGuard phân tích hình ảnh ngay trên máy tính bạn cài đặt. Hình camera <strong>không</strong> được gửi lên
+          máy chủ của chúng tôi hay của bên thứ ba để phân tích. Ảnh và clip cảnh báo được lưu trên máy tính đó và tự xoá
+          theo thời hạn bạn đặt.</p>
+
+        <h2>Dữ liệu rời khỏi máy</h2>
+        <p>Chỉ những gì bạn bật mới được gửi ra ngoài:</p>
+        <ul>
+          <li><strong>Cảnh báo</strong>: ảnh, clip và tin chữ gửi tới Telegram, Zalo, webhook hoặc MQTT mà bạn tự thiết
+            lập. Các dịch vụ đó lưu tin theo chính sách của họ.</li>
+          <li><strong>Xem từ xa</strong> (nếu bật): đi qua Tailscale, kết nối riêng được mã hoá giữa các thiết bị của bạn.</li>
+          <li><strong>Cập nhật và bảng giá</strong>: HomeGuard đọc phiên bản mới, bảng giá và danh sách key bị thu hồi từ
+            GitHub. Các yêu cầu này không chứa hình ảnh hay thông tin camera.</li>
+          <li><strong>Tải model</strong>: lần đầu cài, HomeGuard tải model nhận diện từ internet.</li>
+          <li><strong>Lấy giờ chuẩn</strong>: HomeGuard đọc giờ từ một trang công cộng (Telegram, Cloudflare hoặc Google)
+            để tính đúng thời hạn key. Yêu cầu này không gửi dữ liệu của bạn.</li>
+        </ul>
+        <p><strong>Thống kê ẩn danh</strong> mặc định <strong>tắt</strong>. Chỉ khi bạn tự bật ở Cài đặt → Hệ thống, HomeGuard mới gửi mỗi ngày một lần: phiên bản, loại gói, đã thêm camera, vùng, thông báo chưa, số camera, số cảnh báo và số lần báo nhầm. Không bao giờ gửi ảnh, clip, tên camera, địa chỉ hay mã khách hàng; máy được nhận diện bằng một số ngẫu nhiên tạo trên máy, không liên kết được với bạn. Máy chủ nhận không lưu địa chỉ IP.</p>
+
+        <h2>Mã khách hàng và key</h2>
+        <p>Mã khách hàng (dạng HG-XXXX-XXXX) được tạo từ máy tính của bạn để gắn key với đúng máy. Bạn chỉ gửi mã này khi
+          mua hoặc gia hạn key. Chúng tôi lưu mã, gói đã mua và thời hạn để cấp và hỗ trợ key.</p>
+
+        <h2>Mật khẩu và token</h2>
+        <p>Mật khẩu camera, mật khẩu HomeGuard và token bot được lưu trên máy tính của bạn. Chúng tôi không bao giờ hỏi các
+          thông tin này. Không gửi chúng cho bất kỳ ai.</p>
+
+        <h2>Người bị camera ghi hình</h2>
+        <p>Bạn là người quyết định đặt camera ở đâu. Hãy tôn trọng quyền riêng tư của người khác: không hướng camera vào
+          nhà hàng xóm, nhà vệ sinh hay nơi riêng tư. Với cửa hàng, nên thông báo cho nhân viên và khách biết có camera.
+          Tính năng nhận diện khuôn mặt nhân viên chỉ dùng ảnh bạn đăng ký và lưu trên máy của bạn.</p>
+
+        <h2>Liên hệ</h2>
+        <p>Câu hỏi về bảo mật: nhắn Zalo <a href="https://zalo.me/0344619933" target="_blank" rel="noopener">0344 619 933</a>.</p>
+        <p class="muted small">Cập nhật lần cuối: 04/12/2026.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <a class="brand" href="index.html"><img src="assets/img/logo.png" alt="" width="34" height="34">HomeGuard</a>
+          <p style="margin-top:12px">Phần mềm biến camera sẵn có thành camera báo động thông minh. Hình ảnh xử lý ngay
+            trên máy tính trong nhà bạn.</p>
+        </div>
+        <div>
+          <h3>Sản phẩm</h3>
+          <ul>
+            <li><a href="index.html#tinh-nang">Tính năng</a></li>
+            <li><a href="bang-gia.html">Bảng giá</a></li>
+            <li><a href="huong-dan.html">Hướng dẫn cài</a></li>
+            <li><a href="https://github.com/pjnjohn/homeguard-releases/releases/latest" target="_blank" rel="noopener">Tải bản cài mới nhất</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Hỗ trợ</h3>
+          <ul>
+            <li><a href="https://zalo.me/0344619933" target="_blank" rel="noopener">Zalo 0344 619 933</a></li>
+            <li><a href="lien-he.html">Liên hệ</a></li>
+            <li><a href="bao-mat.html">Chính sách bảo mật</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="foot-note">© <span data-year>2026</span> HomeGuard. Tính năng hỗ trợ cảnh báo, không thay thế việc trông
+        nom trực tiếp hay các biện pháp an ninh khác.</p>
+    </div>
+  </footer>
+  <a class="zalo-float" href="https://zalo.me/0344619933" target="_blank" rel="noopener">💬 Zalo</a>
+</body>
+</html>
