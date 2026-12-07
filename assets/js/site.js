@@ -1,4 +1,5 @@
-// HomeGuard site: menu on phones, YouTube video loaded only on click, price list from the app's plans.json.
+// HomeGuard site: menu on phones, YouTube video loaded only on click, price list from the app's plans.json,
+// Vietnamese / English and light / dark buttons (early.js applies the remembered choices before the page is drawn).
 "use strict";
 
 // ---- settings: edit here -------------------------------------------------------------------------
@@ -36,6 +37,201 @@ const FALLBACK_PLANS = {
 const ZALO = "https://zalo.me/0344619933";
 const DOWNLOAD = "https://github.com/pjnjohn/homeguard-releases/releases/latest";
 
+// ---- language ------------------------------------------------------------------------------------
+// The pages are written in Vietnamese. English lives in assets/js/i18n-en.js (loaded only when chosen) as
+// { "Vietnamese text": "English text" }: the key is the text of a heading, paragraph, list item, link... as it
+// reads on the page (spaces collapsed). A text with links or bold parts inside is one entry; in the English text
+// <1>...</1> stands for its first inner element, <2>...</2> for the second (the link keeps its address), and <1/>
+// keeps an inner element as it is. A text without an entry stays Vietnamese: add it to i18n-en.js.
+let LANG = document.documentElement.getAttribute("data-lang") === "en" ? "en" : "vi";
+let EN = null;                          // the dictionary, once loaded
+const originals = new Map();            // element -> its Vietnamese innerHTML
+const originalAttrs = new Map();        // element -> { attribute: Vietnamese value }
+const originalTexts = new Map();        // text node -> its Vietnamese text
+const missing = new Set();
+const INLINE = new Set(["A", "EM", "STRONG", "B", "I", "CODE", "SPAN", "SMALL", "BR", "KBD", "U", "SUP", "SUB"]);
+const ATTRS = ["alt", "aria-label", "title", "placeholder"];
+const norm = (s) => String(s || "").replace(/\s+/g, " ").trim();
+const store = (k, v) => { try { localStorage.setItem(k, v); } catch (_) { /* private mode */ } };
+
+/** t("Vietnamese text") -> the English text when English is on (and known), else the text itself. */
+function t(s) {
+  if (LANG !== "en" || !EN) return s;
+  const hit = EN[norm(s)];
+  if (hit === undefined) { missing.add(norm(s)); return s; }
+  return hit;
+}
+
+/** {vi, en} of the price list -> the text in the current language. */
+const loc = (x) => {
+  if (!x || typeof x !== "object") return String(x || "");
+  if (LANG === "en") return x.en || (EN && EN[norm(x.vi)]) || x.vi || "";
+  return x.vi || x.en || "";
+};
+
+function loadEnglish() {
+  if (EN) return Promise.resolve();
+  return new Promise((resolve) => {
+    const s = document.createElement("script");
+    s.src = "assets/js/i18n-en.js";
+    s.onload = () => { EN = window.HG_EN || {}; resolve(); };
+    s.onerror = () => { EN = {}; resolve(); };          // no dictionary: the page stays Vietnamese
+    document.head.append(s);
+  });
+}
+
+const keep = (e) => e.hasAttribute("data-year");        // inner elements whose content is not text to translate
+
+/** The key of a text unit: its text with kept inner elements written as {}. */
+function unitKey(e) {
+  let s = "";
+  for (const n of e.childNodes) {
+    if (n.nodeType === 3) s += n.nodeValue;
+    else if (n.nodeType === 1) s += keep(n) ? "{}" : n.textContent;
+  }
+  return norm(s);
+}
+
+/** Is e one text unit: has text of its own, and only inline elements inside. */
+function isUnit(e) {
+  let own = false;
+  for (const n of e.childNodes) if (n.nodeType === 3 && n.nodeValue.trim()) { own = true; break; }
+  if (!own) return false;
+  for (const d of e.querySelectorAll("*")) if (!INLINE.has(d.tagName)) return false;
+  return true;
+}
+
+/** Fill e with an English text; <n>...</n> re-uses e's n-th inner element with the new text, <n/> keeps it. */
+function fillUnit(e, text) {
+  const kids = [...e.children];
+  const out = [];
+  const re = /<(\d+)\/>|<(\d+)>([\s\S]*?)<\/\2>/g;
+  let at = 0;
+  let m;
+  while ((m = re.exec(text))) {
+    if (m.index > at) out.push(text.slice(at, m.index));
+    const kid = kids[Number(m[1] || m[2]) - 1];
+    if (kid) {
+      const c = kid.cloneNode(m[1] !== undefined);
+      if (m[1] === undefined) c.textContent = m[3];
+      out.push(c);
+    } else if (m[3]) out.push(m[3]);
+    at = m.index + m[0].length;
+  }
+  if (at < text.length) out.push(text.slice(at));
+  e.replaceChildren(...out);
+}
+
+function translateTree(root) {
+  if (root.nodeType !== 1 || root.hasAttribute("data-i18n-skip")) return;
+  const tag = root.tagName;
+  if (tag === "SCRIPT" || tag === "STYLE" || tag === "IFRAME") return;
+  for (const a of ATTRS) {
+    const v = root.getAttribute(a);
+    if (!v) continue;
+    const hit = EN[norm(v)];
+    if (hit === undefined) { missing.add(norm(v)); continue; }
+    if (!originalAttrs.has(root)) originalAttrs.set(root, {});
+    originalAttrs.get(root)[a] = v;
+    root.setAttribute(a, hit);
+  }
+  if (tag === "META") {
+    const v = root.getAttribute("content");
+    const which = root.getAttribute("name") || root.getAttribute("property") || "";
+    if (v && /description|title/.test(which) && EN[norm(v)] !== undefined) {
+      originalAttrs.set(root, { content: v });
+      root.setAttribute("content", EN[norm(v)]);
+    }
+    return;
+  }
+  if (isUnit(root)) {
+    const key = unitKey(root);
+    const hit = EN[key];
+    if (hit === undefined) { if (/\p{L}/u.test(key)) missing.add(key); return; }
+    originals.set(root, root.innerHTML);
+    fillUnit(root, hit);
+    return;
+  }
+  for (const n of [...root.childNodes]) {
+    if (n.nodeType === 1) translateTree(n);
+    else if (n.nodeType === 3 && n.nodeValue.trim()) {       // loose text beside block elements
+      const hit = EN[norm(n.nodeValue)];
+      if (hit === undefined) { if (/\p{L}/u.test(n.nodeValue)) missing.add(norm(n.nodeValue)); continue; }
+      originalTexts.set(n, n.nodeValue);
+      n.nodeValue = hit;
+    }
+  }
+}
+
+function restoreVietnamese() {
+  originals.forEach((html, e) => { e.innerHTML = html; });
+  originalAttrs.forEach((attrs, e) => { for (const [a, v] of Object.entries(attrs)) e.setAttribute(a, v); });
+  originalTexts.forEach((v, n) => { n.nodeValue = v; });
+  originals.clear();
+  originalAttrs.clear();
+  originalTexts.clear();
+}
+
+async function applyLanguage() {
+  restoreVietnamese();
+  if (LANG === "en") {
+    await loadEnglish();
+    translateTree(document.head);
+    translateTree(document.body);
+  }
+  document.documentElement.lang = LANG;
+  document.documentElement.setAttribute("data-lang", LANG);
+  document.documentElement.classList.remove("i18n-wait");
+  paintTools();
+  if (lastPlans) renderPlans(lastPlans);
+  initYear();
+  if (new URLSearchParams(location.search).get("i18n") === "debug") {   // list what has no English yet
+    const pre = document.getElementById("i18n-missing") || document.body.appendChild(el("pre", { id: "i18n-missing" }));
+    pre.setAttribute("data-i18n-skip", "");
+    pre.textContent = JSON.stringify([...missing], null, 1);
+  }
+}
+
+// ---- language + theme buttons ---------------------------------------------------------------------
+let langBtn = null;
+let themeBtn = null;
+
+function paintTools() {
+  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+  if (langBtn) {
+    langBtn.textContent = LANG === "en" ? "VI" : "EN";      // shows the language the button switches to
+    langBtn.setAttribute("aria-label", LANG === "en" ? "Đổi sang tiếng Việt" : "Switch to English");
+    langBtn.title = langBtn.getAttribute("aria-label");
+  }
+  if (themeBtn) {
+    themeBtn.textContent = dark ? "☀" : "🌙";
+    const label = dark ? "Giao diện sáng" : "Giao diện tối";
+    themeBtn.setAttribute("aria-label", t(label));
+    themeBtn.title = t(label);
+  }
+}
+
+function initTools() {
+  const nav = document.querySelector(".site-header .nav");
+  if (!nav) return;
+  langBtn = el("button", { class: "tool-btn", type: "button" });
+  themeBtn = el("button", { class: "tool-btn", type: "button" });
+  const box = el("div", { class: "nav-tools", "data-i18n-skip": "" }, langBtn, themeBtn);
+  nav.insertBefore(box, nav.querySelector(".nav-toggle"));
+  langBtn.addEventListener("click", () => {
+    LANG = LANG === "en" ? "vi" : "en";
+    store("hg-lang", LANG);
+    applyLanguage();
+  });
+  themeBtn.addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    store("hg-theme", next);
+    paintTools();
+  });
+  paintTools();
+}
+
 // ---- menu ----------------------------------------------------------------------------------------
 function initMenu() {
   const btn = document.querySelector(".nav-toggle");
@@ -60,7 +256,7 @@ function initVideo() {
     btn.addEventListener("click", () => {
       const f = document.createElement("iframe");
       f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(SITE.youtubeId)}?autoplay=1&rel=0`;
-      f.title = "Video hướng dẫn HomeGuard";
+      f.title = t("Video hướng dẫn HomeGuard");
       f.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen";
       f.allowFullscreen = true;
       box.replaceChildren(f);
@@ -69,8 +265,7 @@ function initVideo() {
 }
 
 // ---- pricing -------------------------------------------------------------------------------------
-const vnd = (n) => new Intl.NumberFormat("vi-VN").format(Math.round(n)) + "đ";
-const vi = (x) => (x && typeof x === "object" ? x.vi || x.en || "" : String(x || ""));
+const vnd = (n) => new Intl.NumberFormat(LANG === "en" ? "en-US" : "vi-VN").format(Math.round(n)) + (LANG === "en" ? " ₫" : "đ");
 
 function el(tag, attrs, ...kids) {
   const e = document.createElement(tag);
@@ -92,42 +287,47 @@ function validPlans(data) {
 function planCard(p) {
   const paid = Number(p.price) > 0;
   const card = el("article", { class: "card plan" + (p.highlight ? " highlight" : "") });
-  if (p.highlight) card.append(el("span", { class: "badge", text: "Nhiều người chọn" }));
-  card.append(el("h3", { text: vi(p.name) }));
+  if (p.highlight) card.append(el("span", { class: "badge", text: t("Nhiều người chọn") }));
+  card.append(el("h3", { text: loc(p.name) }));
   const price = el("div", { class: "price" });
-  if (paid) price.append(vnd(p.price), el("small", { text: " / " + (vi(p.unit) || "năm") }));
-  else price.append("Miễn phí");
+  if (paid) price.append(vnd(p.price), el("small", { text: " / " + (loc(p.unit) || t("năm")) }));
+  else price.append(t("Miễn phí"));
   card.append(price);
-  if (p.cameras) card.append(el("div", { class: "cams", text: `Tối đa ${p.cameras} camera` }));
-  card.append(el("ul", {}, p.items.map((it) => el("li", { text: vi(it) }))));
+  if (p.cameras) card.append(el("div", { class: "cams", text: t("Tối đa {n} camera").replace("{n}", p.cameras) }));
+  card.append(el("ul", {}, p.items.map((it) => el("li", { text: loc(it) }))));
   const y5 = p.multi_year && Number(p.multi_year["5"]);
   if (paid && y5) {
     const pct = Math.round((1 - y5 / (5 * p.price)) * 100);
-    card.append(el("p", { class: "multi", text: `Trả 5 năm: ${vnd(y5)}` + (pct > 0 ? ` (giảm ${pct}%)` : "") }));
+    card.append(el("p", { class: "multi", text: t("Trả 5 năm: {v}").replace("{v}", vnd(y5))
+      + (pct > 0 ? " (" + t("giảm {p}%").replace("{p}", pct) + ")" : "") }));
   }
   card.append(paid
-    ? el("a", { class: "btn btn-primary", href: ZALO, target: "_blank", rel: "noopener", text: "Mua qua Zalo" })
-    : el("a", { class: "btn btn-outline", href: DOWNLOAD, target: "_blank", rel: "noopener", text: "Tải bản dùng thử" }));
+    ? el("a", { class: "btn btn-primary", href: ZALO, target: "_blank", rel: "noopener", text: t("Mua qua Zalo") })
+    : el("a", { class: "btn btn-outline", href: DOWNLOAD, target: "_blank", rel: "noopener", text: t("Tải bản dùng thử") }));
   return card;
 }
 
 function yearsTable(plans) {
   const paid = plans.filter((p) => Number(p.price) > 0);
   const years = [1, 2, 3, 4, 5];
-  const head = el("tr", {}, el("th", { text: "Gói" }), years.map((y) => el("th", { text: `${y} năm` })));
-  const rows = paid.map((p) => el("tr", {}, el("td", { text: vi(p.name) }), years.map((y) => {
+  const head = el("tr", {}, el("th", { text: t("Gói") }),
+    years.map((y) => el("th", { text: t(y === 1 ? "1 năm" : "{n} năm").replace("{n}", y) })));
+  const rows = paid.map((p) => el("tr", {}, el("td", { text: loc(p.name) }), years.map((y) => {
     const v = y === 1 ? Number(p.price) : Number(p.multi_year && p.multi_year[String(y)]) || Number(p.price) * y;
     const pct = Math.round((1 - v / (y * p.price)) * 100);
-    return el("td", {}, vnd(v), pct > 0 ? el("span", { class: "save", text: `giảm ${pct}%` }) : null);
+    return el("td", {}, vnd(v), pct > 0 ? el("span", { class: "save", text: t("giảm {p}%").replace("{p}", pct) }) : null);
   })));
   return el("table", { class: "years" }, el("thead", {}, head), el("tbody", {}, rows));
 }
 
+let lastPlans = null;      // drawn again when the language changes
+
 function renderPlans(plans) {
+  lastPlans = plans;
   const box = document.getElementById("plans");
-  if (box) box.replaceChildren(...plans.map(planCard));
+  if (box) { box.setAttribute("data-i18n-skip", ""); box.replaceChildren(...plans.map(planCard)); }
   const tbl = document.getElementById("years");
-  if (tbl) tbl.replaceChildren(yearsTable(plans));
+  if (tbl) { tbl.setAttribute("data-i18n-skip", ""); tbl.replaceChildren(yearsTable(plans)); }
 }
 
 async function initPricing() {
@@ -151,7 +351,8 @@ function initYear() {
 
 document.addEventListener("DOMContentLoaded", () => {
   initMenu();
+  initTools();
   initVideo();
-  initPricing();
   initYear();
+  applyLanguage().then(initPricing);
 });
