@@ -29,3 +29,19 @@ Trang web giới thiệu HomeGuard: HTML/CSS tĩnh, không framework, chạy tr�
 2. Repo → Settings → Pages → Source: *Deploy from a branch*, branch `main`, thư mục `/ (root)`.
 3. Có tên miền: thêm file `CNAME` chứa tên miền (ví dụ `homeguard.vn`), rồi ở nhà cung cấp tên miền tạo bản ghi
    `CNAME www → pjnjohn.github.io` và 4 bản ghi `A` cho tên miền gốc theo hướng dẫn GitHub Pages. Bật *Enforce HTTPS*.
+
+## Khi đổi địa chỉ trang (mua tên miền)
+Địa chỉ `https://pjnjohn.github.io/homeguard-site/` được ghi cứng ở những chỗ sau, đổi tên miền thì đổi hết:
+- đầu mỗi file HTML: `og:image`, `og:url`, `canonical` (để dán link vào Zalo/Facebook hiện đúng ảnh và tiêu đề);
+- `404.html`: thẻ `<base href>`;
+- `sitemap.xml` và `robots.txt`.
+
+`robots.txt` chỉ có tác dụng khi trang nằm ở gốc tên miền (sau khi có tên miền riêng). Trước đó, gửi thẳng địa chỉ
+`sitemap.xml` trong Google Search Console.
+
+## Nút tải và thẻ gói
+- **Nút "Tải bản cài"**: `site.js` hỏi GitHub bản mới nhất của `RELEASES` rồi cho nút tải thẳng file
+  `HomeGuard-Setup-x.y.z.exe`, kèm số phiên bản và dung lượng. Không hỏi được thì nút vẫn mở trang Releases như cũ.
+- **Dòng thêm trên thẻ gói** (`PLAN_EXTRAS` trong `site.js`): những thứ gói đó có mà `plans.json` không ghi ra. Chỉ
+  hiện trên trang web; app vẫn hiện đúng danh sách trong `plans.json`. Muốn app cũng hiện thì sửa `plans.json`.
+- **Thêm trang mới** thì thêm một dòng vào `sitemap.xml`.

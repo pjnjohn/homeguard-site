@@ -34,8 +34,20 @@ const FALLBACK_PLANS = {
   ],
 };
 
+// What a plan also includes but its list in plans.json does not spell out (shown on this site only, after the
+// plan's own lines; a line already in the list is not repeated). Keep it true to the app: state.py FULL_FEATURES.
+const PLAN_EXTRAS = {
+  family: [{ vi: "Canh chỗ để xe: báo khi có người lại gần, khi xe bị dắt đi" },
+    { vi: "Báo khi quá lâu không thấy người nhà đi lại" }],
+  business: [{ vi: "Khu vực nhân viên cho nhiều quầy, đếm lượt khách ra vào" },
+    { vi: "Canh chỗ để xe của khách và nhân viên" },
+    { vi: "Báo ngã, báo trẻ em lại gần chỗ nguy hiểm" },
+    { vi: "Tài khoản chỉ xem cho nhân viên, khoá thiết bị lạ đăng nhập" }],
+};
+
 const ZALO = "https://zalo.me/0344619933";
-const DOWNLOAD = "https://github.com/pjnjohn/homeguard-releases/releases/latest";
+const RELEASES = "pjnjohn/homeguard-releases";
+const DOWNLOAD = `https://github.com/${RELEASES}/releases/latest`;      // the page of the newest version (fallback)
 
 // ---- language ------------------------------------------------------------------------------------
 // The pages are written in Vietnamese. English lives in assets/js/i18n-en.js (loaded only when chosen) as
@@ -183,6 +195,7 @@ async function applyLanguage() {
   document.documentElement.setAttribute("data-lang", LANG);
   document.documentElement.classList.remove("i18n-wait");
   paintTools();
+  paintDownload();
   if (lastPlans) renderPlans(lastPlans);
   initYear();
   if (new URLSearchParams(location.search).get("i18n") === "debug") {   // list what has no English yet
@@ -249,7 +262,9 @@ function initVideo() {
   document.querySelectorAll("[data-video]").forEach((box) => {
     const btn = box.querySelector("button.play-btn");
     if (!btn) return;
-    if (!SITE.youtubeId) {           // no video yet: the picture leads to the written guide
+    if (!SITE.youtubeId) {           // no video yet: the picture leads to the written guide, without a play sign
+      box.classList.add("no-video");
+      btn.setAttribute("aria-label", "Xem hướng dẫn cài");
       btn.addEventListener("click", () => { location.href = "huong-dan.html"; });
       return;
     }
@@ -294,7 +309,9 @@ function planCard(p) {
   else price.append(t("Miễn phí"));
   card.append(price);
   if (p.cameras) card.append(el("div", { class: "cams", text: t("Tối đa {n} camera").replace("{n}", p.cameras) }));
-  card.append(el("ul", {}, p.items.map((it) => el("li", { text: loc(it) }))));
+  const lines = p.items.map(loc);
+  for (const extra of PLAN_EXTRAS[p.id] || []) if (!lines.includes(loc(extra))) lines.push(loc(extra));
+  card.append(el("ul", {}, lines.map((text) => el("li", { text }))));
   const y5 = p.multi_year && Number(p.multi_year["5"]);
   if (paid && y5) {
     const pct = Math.round((1 - y5 / (5 * p.price)) * 100);
@@ -344,6 +361,50 @@ async function initPricing() {
   } catch (_) { /* offline or blocked: keep the built-in list */ }
 }
 
+// ---- download ------------------------------------------------------------------------------------
+// The buttons lead to GitHub's release page (English, technical). Ask GitHub which file is the newest installer and
+// point them straight at it, with its version and size; when that cannot be read the buttons stay as they are.
+let lastRelease = null;
+
+function paintDownload() {
+  const r = lastRelease;
+  if (!r) return;
+  document.querySelectorAll(`a[href="${DOWNLOAD}"], a[data-dl]`).forEach((a) => {
+    a.href = r.url;
+    a.setAttribute("data-dl", "");
+    a.removeAttribute("target");                 // a download: no empty new tab
+  });
+  document.querySelectorAll("[data-dl-note]").forEach((e) => {
+    e.setAttribute("data-i18n-skip", "");
+    e.textContent = t("Phiên bản {v} · {mb} MB · tải thẳng file cài").replace("{v}", r.version).replace("{mb}", r.mb);
+    e.hidden = false;
+  });
+}
+
+async function initDownload() {
+  if (!document.querySelector(`a[href="${DOWNLOAD}"]`)) return;
+  try {
+    const kept = JSON.parse(sessionStorage.getItem("hg-release") || "null");
+    if (kept && kept.url) { lastRelease = kept; paintDownload(); return; }
+  } catch (_) { /* no storage: ask */ }
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 6000);
+    const r = await fetch(`https://api.github.com/repos/${RELEASES}/releases/latest`,
+      { headers: { Accept: "application/vnd.github+json" }, signal: ctrl.signal });
+    clearTimeout(timer);
+    if (!r.ok) return;
+    const data = await r.json();
+    const file = (Array.isArray(data.assets) ? data.assets : [])
+      .find((a) => a && /^HomeGuard-Setup-[\w.-]+\.exe$/.test(String(a.name)));
+    const url = file && String(file.browser_download_url || "");
+    if (!url.startsWith(`https://github.com/${RELEASES}/releases/download/`)) return;     // only our own file
+    lastRelease = { url, version: String(data.tag_name || "").replace(/^v/, ""), mb: Math.round(Number(file.size) / 1048576) };
+    try { sessionStorage.setItem("hg-release", JSON.stringify(lastRelease)); } catch (_) { /* private mode */ }
+    paintDownload();
+  } catch (_) { /* offline, blocked or over GitHub's limit: the release page still works */ }
+}
+
 // ---- footer year ---------------------------------------------------------------------------------
 function initYear() {
   document.querySelectorAll("[data-year]").forEach((e) => { e.textContent = String(new Date().getFullYear()); });
@@ -354,5 +415,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initTools();
   initVideo();
   initYear();
-  applyLanguage().then(initPricing);
+  applyLanguage().then(() => { initPricing(); initDownload(); });
 });

@@ -162,6 +162,8 @@ p { margin: 0 0 1em; }
   width: 76px; height: 76px; border-radius: 50%; background: rgba(255, 255, 255, .95);
   display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 18px rgba(0, 0, 0, .35);
 }
+.video.no-video .play { display: none; }      /* no video yet: the picture is a link to the guide */
+.hero .dl-note { margin-top: 4px; }
 .play::after { content: ""; border-left: 24px solid var(--blue); border-top: 15px solid transparent; border-bottom: 15px solid transparent; margin-left: 6px; }
 
 /* ---- cards / grids ---- */
