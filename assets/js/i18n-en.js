@@ -39,8 +39,8 @@ window.HG_EN = {
   // ---- page descriptions (search engines, link previews) ----
   "Cài HomeGuard trong khoảng 10 phút: cài trên Windows, thêm camera, khoanh vùng, nối Telegram hoặc Zalo.":
     "Set up HomeGuard in about 10 minutes: install on Windows, add cameras, draw zones, connect Telegram or Zalo.",
-  "Giá HomeGuard theo năm: Cơ bản, Gia đình, Doanh nghiệp. Dùng thử 30 ngày, trả nhiều năm được giảm giá.":
-    "HomeGuard yearly prices: Basic, Family, Business. 30-day trial; several years at once cost less.",
+  "Giá HomeGuard theo năm: Cơ bản, Gia đình, Doanh nghiệp. Dùng thử miễn phí 3–6 tháng, trả nhiều năm được giảm giá.":
+    "HomeGuard yearly prices: Basic, Family, Business. 3–6 months free trial; several years at once cost less.",
   "Hình ảnh camera được xử lý ngay trên máy tính trong nhà bạn. Những gì HomeGuard gửi ra ngoài và vì sao.":
     "Camera pictures are processed on the computer in your home. What HomeGuard sends out, and why.",
   "Tư vấn, hướng dẫn cài đặt, mua key HomeGuard qua Zalo 0344 619 933.":
@@ -48,15 +48,15 @@ window.HG_EN = {
 
   // ---- home ----
   "HomeGuard: camera tự báo khi có người lạ": "HomeGuard: your camera alerts you when a stranger shows up",
-  "Biến camera sẵn có thành camera báo động thông minh: nhận ra người, báo qua Telegram hoặc Zalo kèm ảnh và clip. Dùng thử 30 ngày.":
-    "Turn the cameras you already have into smart alarm cameras: it recognises people and alerts you on Telegram or Zalo with a photo and a clip. 30-day trial.",
+  "Biến camera sẵn có thành camera báo động thông minh: nhận ra người, báo qua Telegram hoặc Zalo kèm ảnh và clip. Dùng thử miễn phí 3–6 tháng.":
+    "Turn the cameras you already have into smart alarm cameras: it recognises people and alerts you on Telegram or Zalo with a photo and a clip. 3–6 months free trial.",
   "Camera nhà bạn tự báo khi có người lạ": "Your home camera <1>alerts you</1> when a stranger shows up",
   "HomeGuard nối với camera bạn đang có, dùng trí tuệ nhân tạo nhận ra người, và gửi ngay ảnh, clip về điện thoại qua Telegram hoặc Zalo.":
     "HomeGuard connects to the cameras you already have, uses AI to recognise people, and sends a photo and a clip to your phone on Telegram or Zalo right away.",
   "Không cần mua camera mới": "No new camera to buy",
   "Ít báo nhầm: mèo, lá cây, đèn xe không báo": "Few false alarms: cats, leaves and headlights do not set it off",
   "Hình ảnh xử lý ngay trong nhà, không gửi lên máy chủ lạ": "Pictures are processed in your home, not sent to someone else's server",
-  "Dùng thử 30 ngày, đủ tính năng · Windows 10/11 64-bit": "30-day trial with every feature · Windows 10/11 64-bit",
+  "Dùng thử miễn phí 3–6 tháng, đủ tính năng · Windows 10/11 64-bit": "3–6 months free trial with every feature · Windows 10/11 64-bit",
   "Điện thoại nhận tin báo HomeGuard: có người trong vùng Cổng, kèm ảnh":
     "A phone receiving a HomeGuard alert: a person in the Gate zone, with a photo",
   "Một phần mềm, nhiều cách canh nhà": "One program, many ways to watch your home",
@@ -112,8 +112,8 @@ window.HG_EN = {
   "Một máy tính Windows 10/11 64-bit luôn bật (máy bàn, laptop cũ hoặc máy tính mini), cùng mạng với camera. Camera cần xem được qua RTSP; phần lớn camera Imou, Ezviz, Hikvision, Dahua, TP-Link Tapo đều có.":
     "A Windows 10/11 64-bit computer that stays on (a desktop, an old laptop or a mini PC), on the same network as the cameras. The cameras must be viewable over RTSP; most Imou, Ezviz, Hikvision, Dahua and TP-Link Tapo cameras are.",
   "Có phải trả phí hằng tháng không?": "Is there a monthly fee?",
-  "Không. Bạn dùng thử 30 ngày đủ tính năng, sau đó mua key theo năm. Trả nhiều năm một lần được giảm giá. Xem bảng giá.":
-    "No. You try every feature for 30 days, then buy a key by the year. Paying for several years at once costs less. See the <1>pricing</1>.",
+  "Không. Bạn dùng thử miễn phí 3–6 tháng đủ tính năng (30 ngày tự động khi cài, sau đó nhắn Zalo nhận key dùng thử), rồi mua key theo năm. Trả nhiều năm một lần được giảm giá. Xem bảng giá.":
+    "No. You try every feature free for 3–6 months (30 days automatically on install, then message us on Zalo for a trial key), then buy a key by the year. Paying for several years at once costs less. See the <1>pricing</1>.",
   "Hình ảnh camera có bị gửi lên mạng không?": "Are my camera pictures sent to the internet?",
   "Không. HomeGuard phân tích hình ngay trên máy tính trong nhà bạn. Chỉ ảnh và clip cảnh báo được gửi tới Telegram hoặc Zalo của chính bạn. Xem chính sách bảo mật.":
     "No. HomeGuard analyses the pictures on the computer in your home. Only alert photos and clips are sent, to your own Telegram or Zalo. See the <1>privacy policy</1>.",
@@ -124,18 +124,18 @@ window.HG_EN = {
   "Nhắn Zalo 0344 619 933, chúng tôi hướng dẫn từng bước, hoặc nhờ thợ lắp camera cài giúp.":
     "Message Zalo <1>0344 619 933</1> and we will guide you step by step, or ask your camera installer to set it up for you.",
   "Camera đã có sẵn. Hãy để nó thật sự canh nhà cho bạn.": "The camera is already there. Let it really watch your home.",
-  "Dùng thử miễn phí 30 ngày, đủ mọi tính năng.": "Free for 30 days, with every feature.",
+  "Dùng thử miễn phí 3–6 tháng, đủ mọi tính năng.": "Free for 3–6 months, with every feature.",
 
   // ---- pricing ----
   "Bảng giá HomeGuard": "HomeGuard pricing",
-  "Trả theo năm, không phí hằng tháng. Dùng thử 30 ngày đủ tính năng trước khi mua. Một key dùng cho một máy tính.":
-    "Pay by the year, no monthly fee. Try every feature for 30 days before buying. One key is for one computer.",
+  "Trả theo năm, không phí hằng tháng. Dùng thử miễn phí 3–6 tháng đủ tính năng trước khi mua: 30 ngày tự động khi cài, sau đó nhắn Zalo nhận key dùng thử. Một key dùng cho một máy tính.":
+    "Pay by the year, no monthly fee. Try every feature free for 3–6 months before buying: 30 days automatically on install, then message us on Zalo for a trial key. One key is for one computer.",
   "Đang tải bảng giá…": "Loading the prices…",
   "Trả nhiều năm, giá tốt hơn": "Several years cost less",
   "Tổng số tiền trả một lần cho cả thời hạn.": "The total paid once for the whole period.",
   "Mua key thế nào?": "How do I buy a key?",
   "Cài và dùng thử": "Install and try",
-  "Tải bộ cài, dùng thử 30 ngày đủ tính năng.": "Download the installer and try every feature for 30 days.",
+  "Tải bộ cài: 30 ngày dùng thử tự động. Cần thêm thời gian? Nhắn Zalo nhận key dùng thử, tổng cộng 3–6 tháng.": "Download the installer: a 30-day trial starts automatically. Need more time? Message us on Zalo for a trial key, 3–6 months in total.",
   "Chọn gói": "Choose a plan",
   "Trong app: Cài đặt → Bản quyền, chọn gói và số năm.": "In the app: Settings → License, choose the plan and the number of years.",
   "Quét mã QR": "Scan the QR code",
