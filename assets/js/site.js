@@ -5,7 +5,7 @@
 // ---- settings: edit here -------------------------------------------------------------------------
 const SITE = {
   // YouTube video id of the 8-minute guide (the part after "v=" in the link). Empty: the picture opens the guide page.
-  youtubeId: "",
+  youtubeId: "-P4NfPWs_uE",
   // Same price list the app reads (public keys repo); the list below is used when it cannot be fetched.
   plansUrl: "https://raw.githubusercontent.com/pjnjohn/homeguard-keys/main/plans.json",
 };
