@@ -115,8 +115,8 @@ window.HG_EN = {
   "Không. Bạn dùng thử miễn phí 3–6 tháng đủ tính năng (30 ngày tự động khi cài, sau đó nhắn Zalo nhận key dùng thử), rồi mua key theo năm. Trả nhiều năm một lần được giảm giá. Xem bảng giá.":
     "No. You try every feature free for 3–6 months (30 days automatically on install, then message us on Zalo for a trial key), then buy a key by the year. Paying for several years at once costs less. See the <1>pricing</1>.",
   "Hình ảnh camera có bị gửi lên mạng không?": "Are my camera pictures sent to the internet?",
-  "Không. HomeGuard phân tích hình ngay trên máy tính trong nhà bạn. Chỉ ảnh và clip cảnh báo được gửi tới Telegram hoặc Zalo của chính bạn. Xem chính sách bảo mật.":
-    "No. HomeGuard analyses the pictures on the computer in your home. Only alert photos and clips are sent, to your own Telegram or Zalo. See the <1>privacy policy</1>.",
+  "Mặc định là không. HomeGuard nhận diện người ngay trên máy tính trong nhà bạn. Ảnh và clip cảnh báo chỉ được gửi tới nơi bạn tự thiết lập, như Telegram hoặc Zalo. Nếu bạn bật thêm mô tả ảnh bằng AI (mặc định tắt), ảnh báo động được gửi tới dịch vụ AI bạn chọn. Xem chính sách bảo mật.":
+    "Not by default. HomeGuard detects people on the computer in your home. Alert photos and clips are sent only to the places you set up yourself, such as Telegram or Zalo. If you also turn on AI picture descriptions (off by default), alert pictures are sent to the AI service you choose. See the <1>privacy policy</1>.",
   "Có báo nhầm không?": "Are there false alarms?",
   "HomeGuard chỉ báo khi nhận ra người, nên ít báo nhầm hơn nhiều so với báo chuyển động. Không có phần mềm nào đúng 100%: nếu báo nhầm, bấm nút \"Báo nhầm\" dưới tin Telegram, HomeGuard sẽ gợi ý chỉnh vùng hoặc giờ.":
     "HomeGuard alerts only when it recognises a person, so there are far fewer false alarms than with motion alerts. No software is right 100% of the time: after a false alarm, press the \"Báo nhầm\" (false alarm) button under the Telegram message and HomeGuard suggests how to adjust the zone or the hours.",
@@ -137,7 +137,7 @@ window.HG_EN = {
   "Cài và dùng thử": "Install and try",
   "Tải bộ cài: 30 ngày dùng thử tự động. Cần thêm thời gian? Nhắn Zalo nhận key dùng thử, tổng cộng 3–6 tháng.": "Download the installer: a 30-day trial starts automatically. Need more time? Message us on Zalo for a trial key, 3–6 months in total.",
   "Chọn gói": "Choose a plan",
-  "Trong app: Cài đặt → Bản quyền, chọn gói và số năm.": "In the app: Settings → License, choose the plan and the number of years.",
+  "Trong app: Cài đặt → Giấy phép, chọn gói và số năm.": "In the app: Settings → License, choose the plan and the number of years.",
   "Quét mã QR": "Scan the QR code",
   "Quét bằng app ngân hàng; số tiền và nội dung đã điền sẵn.": "Scan it with your banking app; the amount and the note are filled in.",
   "Nhận key": "Get the key",
@@ -210,31 +210,32 @@ window.HG_EN = {
   "3. Mở trên điện thoại": "3. Open it on your phone",
   "Trên điện thoại (cùng Wi-Fi), quét mã QR ở trang Chào mừng, hoặc gõ http://homeguard.local. Một số điện thoại Android không mở được tên .local: dùng địa chỉ IP hiện trên trang Chào mừng.":
     "On your phone (same Wi-Fi), <1>scan the QR code</1> on the Welcome page, or type <2>http://homeguard.local</2>. Some Android phones cannot open <3>.local</3> names: use the IP address shown on the Welcome page.",
-  "Trang Tổng quan của HomeGuard với thẻ Bắt đầu": "HomeGuard's Overview page with the Getting started card",
-  "Thẻ \"Bắt đầu\" trên trang Tổng quan dẫn bạn qua từng bước.": "The \"Getting started\" card on the Overview page takes you through each step.",
+  "Trang chính của HomeGuard với thẻ Bắt đầu": "HomeGuard's main page with the Getting started card",
+  "Thẻ \"Bắt đầu\" trên trang Nhà tôi dẫn bạn qua từng bước. Ảnh trong bài chụp từ bản trước, nên tên menu có thể khác bản bạn đang dùng.":
+    "The \"Getting started\" card on the Home page takes you through each step. The pictures in this guide are from an earlier version, so menu names may differ from yours.",
   "4. Thêm camera": "4. Add cameras",
   "Vào Camera → Thêm camera, bấm Quét mạng.": "Go to <1>Cameras → Add camera</1> and press <2>Scan network</2>.",
   "Chọn camera tìm được, nhập mật khẩu hoặc mã xác minh của camera.": "Pick a camera that was found and enter its password or verification code.",
   "Hình camera hiện ra là xong. Lặp lại cho các camera khác.": "When the camera picture appears, it is done. Repeat for the other cameras.",
   "5. Khoanh vùng và chọn giờ": "5. Draw zones and choose hours",
-  "Vào Vùng, chọn camera, chạm vài điểm quanh chỗ cần canh (ví dụ cổng), bấm Khép vùng và đặt tên.":
-    "Go to <1>Zones</1>, pick a camera, tap a few points around the place to watch (for example the gate), press <2>Close zone</2> and give it a name.",
+  "Vào Camera, chọn camera, mở mục Vùng canh. Bấm Vùng, chạm vài điểm quanh chỗ cần canh (ví dụ cổng), bấm Khép vùng và đặt tên.":
+    "Go to <1>Cameras</1>, pick a camera and open <2>Watch zones</2>. Press <3>Zone</3>, tap a few points around the place to watch (for example the gate), press <4>Close zone</4> and give it a name.",
   "Trong thẻ của vùng, mục Lịch bật cảnh báo: bấm Thêm khung giờ, ví dụ thứ Hai đến thứ Sáu 22:00–06:00; cuối tuần bấm Cả ngày. Bấm Lưu.":
     "On the zone's card, under <1>Alert schedule</1>: press <2>Add time range</2>, for example Monday to Friday 22:00–06:00; for the weekend press <3>All day</3>. Press <4>Save</4>.",
   "Vẽ vùng Cổng trên hình camera": "Drawing the Gate zone on the camera picture",
   "Người đi ngoài đường, bên ngoài vùng, không làm phiền bạn.": "People walking in the street, outside the zone, do not bother you.",
   "6. Nối Telegram hoặc Zalo": "6. Connect Telegram or Zalo",
-  "Vào Thông báo. Trang có hướng dẫn từng bước cho cả hai cách:": "Go to <1>Notifications</1>. The page has a step-by-step guide for both:",
+  "Vào Báo cho ai. Trang có hướng dẫn từng bước cho cả hai cách:": "Go to <1>Who to alert</1>. The page has a step-by-step guide for both:",
   "Telegram: tạo bot với @BotFather, dán token, bấm Kiểm tra, nhắn bot một tin rồi bấm Lấy chat ID. Telegram có thêm nút \"Báo nhầm\" và lệnh bật/tắt báo động.":
     "<1>Telegram</1>: create a bot with @BotFather, paste the token, press <2>Check</2>, send the bot a message, then press <3>Get chat ID</3>. Telegram also gives you a \"Báo nhầm\" (false alarm) button and commands to arm and disarm.",
   "Zalo: trong Zalo tìm Zalo Bot Manager, bấm Tạo bot, dán token vào HomeGuard, nhắn bot một tin rồi bấm Lấy chat ID.":
     "<1>Zalo</1>: in Zalo, find <2>Zalo Bot Manager</2>, press <3>Tạo bot</3> (create a bot), paste the token into HomeGuard, send the bot a message, then press <4>Get chat ID</4>.",
   "Bấm Gửi thử, thấy tin trên điện thoại thì bấm Lưu. Muốn cả nhà cùng nhận: thêm bot Telegram vào nhóm gia đình, hoặc thêm một kênh Zalo cho mỗi người.":
     "Press <1>Send test</1>; when the message shows up on your phone, press <2>Save</2>. For the whole family: add the Telegram bot to your family group, or add one Zalo channel per person.",
-  "Trang Thông báo với hướng dẫn thiết lập Telegram": "The Notifications page with the Telegram setup guide",
+  "Trang chọn nơi nhận cảnh báo, có nút Thiết lập Telegram": "The page for choosing where alerts go, with the Set up Telegram button",
   "7. Xem từ xa, mở như app": "7. Watch from anywhere, open it like an app",
-  "Ở ngoài nhà: bật Xem từ xa trong Cài đặt (dùng Tailscale, kết nối riêng được mã hoá, không cần mở cổng modem).":
-    "Away from home: turn on <1>Remote viewing</1> in Settings (it uses Tailscale, a private encrypted connection, with no ports to open on your router).",
+  "Ở ngoài nhà: bật Xem từ xa trong Cài đặt → Mật khẩu & truy cập (dùng Tailscale, kết nối riêng được mã hoá, không cần mở cổng modem).":
+    "Away from home: turn on <1>Remote viewing</1> in <2>Settings → Password & access</2> (it uses Tailscale, a private encrypted connection, with no ports to open on your router).",
   "Lần đầu mở trên điện thoại, HomeGuard tự hướng dẫn thêm biểu tượng ra màn hình chính. Từ đó một chạm là mở.":
     "The first time you open it on your phone, HomeGuard shows how to add its icon to the home screen. After that, one tap opens it.",
   "Cần giúp? Nhắn Zalo 0344 619 933, chúng tôi hướng dẫn từng bước.":
@@ -248,7 +249,7 @@ window.HG_EN = {
   "Khi nhắn, bạn gửi kèm": "When you message us, include",
   "Số camera và hãng camera": "How many cameras you have and their brand",
   "Bạn cần canh gì: cổng, cửa hàng, người già, trẻ nhỏ…": "What you need to watch: a gate, a shop, an elderly person, small children…",
-  "Khi mua hoặc gia hạn key: mã khách hàng (dạng HG-XXXX-XXXX, ở Cài đặt → Bản quyền)":
+  "Khi mua hoặc gia hạn key: mã khách hàng (dạng HG-XXXX-XXXX, ở Cài đặt → Giấy phép)":
     "When buying or renewing a key: your <1>customer code</1> (like HG-XXXX-XXXX, under Settings → License)",
   "Đừng gửi mật khẩu camera, mật khẩu HomeGuard hay token bot cho bất kỳ ai.":
     "Never send your camera password, your HomeGuard password or a bot token to anyone.",
@@ -260,10 +261,18 @@ window.HG_EN = {
   "Chính sách bảo mật HomeGuard": "HomeGuard privacy policy",
   "HomeGuard được làm để hình ảnh nhà bạn ở lại trong nhà bạn.": "HomeGuard is built so that pictures of your home stay in your home.",
   "Hình ảnh camera": "Camera pictures",
-  "HomeGuard phân tích hình ảnh ngay trên máy tính bạn cài đặt. Hình camera không được gửi lên máy chủ của chúng tôi hay của bên thứ ba để phân tích. Ảnh và clip cảnh báo được lưu trên máy tính đó và tự xoá theo thời hạn bạn đặt.":
-    "HomeGuard analyses the pictures on the computer you install it on. Camera pictures are <1>not</1> sent to our servers or to any third party for analysis. Alert photos and clips are stored on that computer and deleted automatically after the time you set.",
+  "HomeGuard nhận diện người ngay trên máy tính bạn cài đặt. Hình camera không được gửi lên máy chủ của chúng tôi. Ảnh chỉ tới dịch vụ bên ngoài khi bạn tự bật một trong các mục bên dưới. Ảnh và clip cảnh báo được lưu trên máy tính đó và tự xoá theo thời hạn bạn đặt.":
+    "HomeGuard detects people on the computer you install it on. Camera pictures are <1>not</1> sent to our servers. Pictures reach an outside service only when you turn on one of the items below. Alert photos and clips are stored on that computer and deleted automatically after the time you set.",
   "Dữ liệu rời khỏi máy": "Data that leaves the computer",
-  "Chỉ những gì bạn bật mới được gửi ra ngoài:": "Only what you turn on is sent out:",
+  "Ảnh, clip và tin cảnh báo chỉ được gửi ra ngoài qua những mục bạn tự bật:": "Photos, clips and alert messages are sent out only through the items you turn on yourself:",
+  "Mô tả ảnh báo động bằng AI (mặc định tắt): khi bạn bật, ảnh báo động có người được gửi tới dịch vụ AI bạn chọn: Google (Gemini), OpenAI (ChatGPT) hoặc Anthropic (Claude), bằng key của chính bạn. Tuỳ chọn \"Giữ báo chờ AI kiểm tra\" cũng dùng dịch vụ này. Với gói miễn phí của Gemini, Google có thể dùng dữ liệu gửi lên để cải thiện sản phẩm. Tắt mục này thì không ảnh nào được gửi tới dịch vụ AI.":
+    "<1>AI description of alert pictures</1> (off by default): when you turn it on, alert pictures with people are sent to the AI service you choose: Google (Gemini), OpenAI (ChatGPT) or Anthropic (Claude), with your own key. The \"Hold alerts for the AI check\" option uses this service too. On Gemini's free tier, Google may use what is sent to improve its products. With this off, no picture is sent to an AI service.",
+  "Thông báo đẩy trên điện thoại (nếu bật): chỉ gửi chữ báo động đã mã hoá, không gửi ảnh, qua dịch vụ thông báo của trình duyệt.":
+    "<1>Push notifications on phones</1> (if on): only the encrypted alert text is sent, no pictures, through the browser's notification service.",
+  "Sao lưu cảnh báo (nếu bật): chép ảnh và video cảnh báo tới thư mục bạn chọn.":
+    "<1>Backup of alerts</1> (if on): copies alert photos and videos to the folder you choose.",
+  "Để cài đặt và chạy, HomeGuard cũng kết nối Internet cho các việc sau, không kèm hình ảnh:": "To install and run, HomeGuard also connects to the Internet for the following, without any pictures:",
+  "Xem mục nào đang bật trên máy của bạn ở Cài đặt → Riêng tư & biển báo.": "See which items are on for your computer under <1>Settings → Privacy & signs</1>.",
   "Cảnh báo: ảnh, clip và tin chữ gửi tới Telegram, Zalo, webhook hoặc MQTT mà bạn tự thiết lập. Các dịch vụ đó lưu tin theo chính sách của họ.":
     "<1>Alerts</1>: photos, clips and text sent to the Telegram, Zalo, webhook or MQTT you set up yourself. Those services keep the messages under their own policies.",
   "Xem từ xa (nếu bật): đi qua Tailscale, kết nối riêng được mã hoá giữa các thiết bị của bạn.":
@@ -274,8 +283,8 @@ window.HG_EN = {
     "<1>Model download</1>: on first install, HomeGuard downloads the detection model from the internet.",
   "Lấy giờ chuẩn: HomeGuard đọc giờ từ một trang công cộng (Telegram, Cloudflare hoặc Google) để tính đúng thời hạn key. Yêu cầu này không gửi dữ liệu của bạn.":
     "<1>Correct time</1>: HomeGuard reads the time from a public site (Telegram, Cloudflare or Google) to work out the key's validity correctly. This request sends none of your data.",
-  "Thống kê ẩn danh mặc định tắt. Chỉ khi bạn tự bật ở Cài đặt → Hệ thống, HomeGuard mới gửi mỗi ngày một lần: phiên bản, loại gói, đã thêm camera, vùng, thông báo chưa, số camera, số cảnh báo và số lần báo nhầm. Không bao giờ gửi ảnh, clip, tên camera, địa chỉ hay mã khách hàng; máy được nhận diện bằng một số ngẫu nhiên tạo trên máy, không liên kết được với bạn. Máy chủ nhận không lưu địa chỉ IP.":
-    "<1>Anonymous statistics</1> are <2>off</2> by default. Only if you turn them on under Settings → System does HomeGuard send, once a day: the version, the plan type, whether cameras, zones and notifications have been set up, the number of cameras, the number of alerts and the number of false alarms. It never sends photos, clips, camera names, addresses or your customer code; the computer is identified by a random number made on the computer, which cannot be linked to you. The receiving server does not store IP addresses.",
+  "Thống kê ẩn danh mặc định tắt. Chỉ khi bạn tự bật ở Cài đặt → Máy & cập nhật, HomeGuard mới gửi mỗi ngày một lần: phiên bản, loại gói, đã thêm camera, vùng, thông báo chưa, số camera, số cảnh báo và số lần báo nhầm. Không bao giờ gửi ảnh, clip, tên camera, địa chỉ hay mã khách hàng; máy được nhận diện bằng một số ngẫu nhiên tạo trên máy, không liên kết được với bạn. Máy chủ nhận không lưu địa chỉ IP.":
+    "<1>Anonymous statistics</1> are <2>off</2> by default. Only if you turn them on under Settings → PC & updates does HomeGuard send, once a day: the version, the plan type, whether cameras, zones and notifications have been set up, the number of cameras, the number of alerts and the number of false alarms. It never sends photos, clips, camera names, addresses or your customer code; the computer is identified by a random number made on the computer, which cannot be linked to you. The receiving server does not store IP addresses.",
   "Mã khách hàng và key": "Customer code and key",
   "Mã khách hàng (dạng HG-XXXX-XXXX) được tạo từ máy tính của bạn để gắn key với đúng máy. Bạn chỉ gửi mã này khi mua hoặc gia hạn key. Chúng tôi lưu mã, gói đã mua và thời hạn để cấp và hỗ trợ key.":
     "The customer code (like HG-XXXX-XXXX) is made from your computer, to tie the key to that computer. You send this code only when buying or renewing a key. We keep the code, the plan bought and its validity, to issue and support the key.",
@@ -286,7 +295,7 @@ window.HG_EN = {
   "Bạn là người quyết định đặt camera ở đâu. Hãy tôn trọng quyền riêng tư của người khác: không hướng camera vào nhà hàng xóm, nhà vệ sinh hay nơi riêng tư. Với cửa hàng, nên thông báo cho nhân viên và khách biết có camera. Tính năng nhận diện khuôn mặt nhân viên chỉ dùng ảnh bạn đăng ký và lưu trên máy của bạn.":
     "You decide where the cameras go. Respect other people's privacy: do not point a camera at a neighbour's home, a toilet or any private place. In a shop, let staff and customers know there are cameras. Staff face recognition uses only the photos you register, stored on your computer.",
   "Câu hỏi về bảo mật: nhắn Zalo 0344 619 933.": "Privacy questions: message Zalo <1>0344 619 933</1>.",
-  "Cập nhật lần cuối: 04/12/2026.": "Last updated: 4 December 2026.",
+  "Cập nhật lần cuối: 30/12/2026.": "Last updated: 30 December 2026.",
   // ---- added 2026-12-08: direct download, new features, plan extras ----
   "Phiên bản {v} · {mb} MB · tải thẳng file cài": "Version {v} · {mb} MB · direct installer download",
   "Canh chỗ để xe": "Parking watch",
