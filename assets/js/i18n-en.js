@@ -253,6 +253,11 @@ window.HG_EN = {
     "When buying or renewing a key: your <1>customer code</1> (like HG-XXXX-XXXX, under Settings → License)",
   "Đừng gửi mật khẩu camera, mật khẩu HomeGuard hay token bot cho bất kỳ ai.":
     "Never send your camera password, your HomeGuard password or a bot token to anyone.",
+  "Trang của Trung · Kỹ sư AI": "Trung's page · AI Engineer",
+  "Người làm HomeGuard": "Who makes HomeGuard",
+  "HomeGuard do Trung, kỹ sư AI, làm và vận hành. Xem các sản phẩm khác và giải pháp cho doanh nghiệp.":
+    "HomeGuard is made and run by Trung, an AI engineer. See the other products and solutions for businesses.",
+  "Xem trang của Trung": "Visit Trung's page",
   "Thợ lắp camera?": "Camera installer?",
   "Cài HomeGuard cho khách khi lắp camera. Nhắn Zalo để nhận giá dành cho đối tác.":
     "Install HomeGuard for your customers when you fit their cameras. Message us on Zalo for partner prices.",
